@@ -113,3 +113,50 @@ Frontmatter: description, agent: build-engineer.
 5. Як оркестратор init обробляє помилки.
 6. Таблиця відповідності файлів ролям: agent -> .github/agents/, skills -> .github/skills/, commands -> .github/prompts/.
 7. Примітка, що використано формат VS Code Copilot (custom agents, prompt files, agent skills).
+16. Створи docs/ai-log.md: нумерований список усіх запитів, які я надсилав тобі в цьому чаті, від першого повідомлення до останнього, по порядку.
+Кожен запит перепиши дослівно, як я його надсилав, нічого не скорочуй і не виправляй. Відповіді в файл не записуй. Без заголовків, вступу, висновку і пояснень, тільки список: 1., 2., 3. і так далі.
+Включи всі мої повідомлення, зокрема повторні запити та запити на виправлення помилок. Поточний запит (про створення цього журналу) не включай. Якщо в якомусь запиті є паролі, токени чи ключі, заміни їх на [приховано] і скажи мені про це.
+17. Analyze this codebase and create a .github/copilot-instructions.md file to help future Copilot sessions work effectively in this repository.
+
+## What to include
+
+1. **Build, test, and lint commands** - If they exist. Include how to run a single test, not just the full suite
+2. **High-level architecture** - Focus on the "big picture" that requires reading multiple files to understand
+3. **Key conventions** - Patterns specific to this codebase that aren't obvious from reading a single file
+
+## What NOT to include
+
+- Generic development practices (e.g., "write unit tests", "use meaningful names")
+- Obvious instructions that any developer would know
+- Exhaustive file/directory listings that can be easily discovered
+- Made-up sections like "Tips for Development" unless they exist in actual docs
+- Explanations of why something ISN'T relevant (just omit it)
+
+## Integration
+
+- If .github/copilot-instructions.md already exists, suggest improvements rather than replacing it entirely
+- Incorporate important parts from README.md, CONTRIBUTING.md, or existing instruction files
+- Check for other AI assistant configs and incorporate their important parts:
+  - Claude/OpenCode: CLAUDE.md
+  - Cursor: .cursorrules, .cursor/rules/
+  - Codex/Jules/OpenCode: AGENTS.md
+  - Windsurf: .windsurfrules
+  - Aider: CONVENTIONS.md, AIDER_CONVENTIONS.md
+  - Cline: .clinerules, .cline_rules
+
+## MCP Servers
+
+After creating the file, briefly ask if the user wants to configure any MCP servers relevant to the project type (e.g., Playwright for web projects). If none seem relevant, skip this section entirely - do not explain why MCP servers aren't needed.
+
+## Finishing up
+
+End with a brief summary of what you created and ask if the user wants to adjust anything or add coverage for areas you may have missed. Do not list what you omitted.
+
+Start by exploring the repository structure.
+
+Additional instructions: дав таку помилку: «Крок 2 create-project: FAIL — docs/ не порожній. project-scaffold вимагає порожній docs/, але там уже є docs/architecture.md і docs/ai-log.md. Загальний статус: FAILED». Проаналізуй причину і виправ ІНСТРУКЦІЇ в .github/skills/project-scaffold/SKILL.md або .github/prompts/[...], щоб агент генерував правильно. Не правь згенеровані файли напряму. Каталоги tests/ і docs/ потрібно лише створити, якщо їх немає; наявні файли в них не є конфліктом.
+18. Виконай команду init: прочитай файл .github/prompts/init.prompt.md і виконай його інструкції строго по кроках (git-init → create-project → create-build → create-actions → check). У кінці виведи підсумкову таблицю.
+19. /init дав таку помилку: «Крок 2 create-project: FAIL — docs/ не порожній. project-scaffold вимагає порожній docs/, але там уже є docs/architecture.md і docs/ai-log.md. Загальний статус: FAILED». Проаналізуй причину і виправ ІНСТРУКЦІЇ в .github/skills/project-scaffold/SKILL.md або .github/prompts/[...], щоб агент генерував правильно. Не правь згенеровані файли напряму. Каталоги tests/ і docs/ потрібно лише створити, якщо їх немає; наявні файли в них не є конфліктом.
+20. Виконай команду init: прочитай файл .github/prompts/init.prompt.md і виконай його інструкції строго по кроках (git-init → create-project → create-build → create-actions → check). У кінці виведи підсумкову таблицю.
+21. /check
+22. Створи docs/usage.md: точні команди запуску агента (VS Code, Copilot Chat, агент build-engineer, /init, /check), локальної збірки і перевірки (./ci.sh на Linux/macOS, ci.bat на Windows), запуску hello (./dist/hello або dist\hello.exe), запуску тестів (cargo test --release).
